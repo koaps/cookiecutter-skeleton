@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""Tests for `skeleton` CLI."""
+"""Tests for `{{ cookiecutter.project_name }}` CLI."""
 
 import pytest
 import re
 
-from skeleton.cli import run
+from {{ cookiecutter.project_name }}.cli import run
 
 from click.testing import CliRunner
 

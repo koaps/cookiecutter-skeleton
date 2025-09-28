@@ -1,4 +1,4 @@
-f"""{{ cookiecutter.project_name }} Configs CLI."""
+f"""{{ cookiecutter.project_name.title() }} Configs CLI."""
 
 from dataclasses import dataclass
 import json

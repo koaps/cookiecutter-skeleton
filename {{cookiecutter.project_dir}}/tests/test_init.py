@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""Tests for `skeleton` package."""
+"""Tests for `{{ cookiecutter.project_name }}` package."""
 
 import pytest
 
-import skeleton
+import {{ cookiecutter.project_name }}
 
 
 def test_version() -> None:
-    assert skeleton.__version__.count(".") == 2
+    assert {{ cookiecutter.project_name }}.__version__.count(".") == 2

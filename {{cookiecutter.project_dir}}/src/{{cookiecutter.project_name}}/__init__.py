@@ -1,4 +1,4 @@
 # -*- coding: utf-8 -*-
 
-"""Skeleton Version."""
-__version__ = "0.0.1"
+f"""{{ cookiecutter.project_name.title() }} Version."""
+__version__ = "0.0.0"

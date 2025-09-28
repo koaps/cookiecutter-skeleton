@@ -1,1 +1,1 @@
-"""Skeleton Configs."""
+f"""{{ cookiecutter.project_name.title() }} Configs."""

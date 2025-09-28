@@ -4,7 +4,7 @@ from rich.columns import Columns
 from rich.panel import Panel
 from rich.table import Table
 
-from skeleton.console import *
+from {{ cookiecutter.project_name }}.console import *
 
 console = Console()
 
