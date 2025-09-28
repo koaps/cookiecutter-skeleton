@@ -1,0 +1,10 @@
+certifi
+click
+python_dateutil
+rich
+setuptools
+six
+sqlmodel
+textual
+urllib3
+wheel

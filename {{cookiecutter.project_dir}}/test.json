@@ -1,4 +1,0 @@
-{
-    "project name": "{{ cookiecutter.project_name }}",
-    "project author": "{{ cookiecutter.author }}"
-}
