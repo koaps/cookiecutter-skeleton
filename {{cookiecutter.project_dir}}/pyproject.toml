@@ -3,7 +3,7 @@ addopts = "-q --doctest-modules --cov=./src --cov-report html:tests/reports/cove
 doctest_encoding = "utf-8"
 
 [pydocstyle]
-match_dir = "{{ cookiecutter.project_name }}"
+match_dir = "src"
 ignore = "D104, D105, D107, D301, D413, D203, D212, D100"
 
 [isort]
