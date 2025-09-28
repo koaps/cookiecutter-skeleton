@@ -46,17 +46,17 @@ test: venv/test_deps
 
 lint: venv/test_deps
 	@( echo Flake8 )
-	$(PYTHON) -m flake8 $(PACKAGE) || true
+	$(PYTHON) -m flake8 src || true
 	@( echo;echo PyDocStyle)
-	$(PYTHON) -m pydocstyle $(PACKAGE) || true
+	$(PYTHON) -m pydocstyle src || true
 	@( echo;echo Black )
-	$(PYTHON) -m black --check $(PACKAGE) tests setup.py
+	$(PYTHON) -m black --check src tests setup.py
 
 lintfix: venv/test_deps
 	@( echo;echo Black )
-	$(PYTHON) -m black $(PACKAGE) tests setup.py
+	$(PYTHON) -m black src tests setup.py
 	@( echo;echo iSort )
-	$(PYTHON) -m isort --atomic $(PACKAGE)
+	$(PYTHON) -m isort --atomic src
 
 .PHONY: test lint lintfix
 
