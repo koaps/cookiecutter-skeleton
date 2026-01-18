@@ -1,5 +1,6 @@
 {
-  "project_author": "Koaps",
+  "author_name": "Koaps",
+  "author_email": "koaps@local.host",
   "project_name": "skeleton",
   "project_description": "Skeleton Project",
   "project_package": "python-{{ cookiecutter.project_name.lower() }}",
