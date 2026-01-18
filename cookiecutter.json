@@ -1,5 +1,8 @@
 {
+  "project_author": "Koaps",
   "project_name": "skeleton",
-  "project_dir": "python-{{ cookiecutter.project_name.lower().replace(' ', '_') }}",
-  "author": "Koaps"
+  "project_description": "Skeleton Project",
+  "project_package": "python-{{ cookiecutter.project_name.lower() }}",
+  "project_slug": "python_{{ cookiecutter.project_package.replace('-', '_') }}",
+  "project_version": "0.0.1"
 }

@@ -1,0 +1,68 @@
+f"""{{ cookiecutter.project_slug.title() }} CLI."""
+
+from trogon import tui
+
+from dataclasses import dataclass
+
+import click
+
+# import pprint
+
+from {{ cookiecutter.project_slug }} import database
+from {{ cookiecutter.project_slug }}.database import get_dsn
+
+from {{ cookiecutter.project_slug }}.configs.commands import configs
+from {{ cookiecutter.project_slug }}.configs import crud as configs_crud
+
+
+@dataclass()
+class RunCmd:
+    config: object = None
+    debug: bool = False
+    db: object = None
+
+@tui()
+@click.group("run")
+@click.option("-c", "--config", default=None, envar=f"{{ cookiecutter.project_slug.upper() }}_CONFIG", help="Config name or config id.")
+@click.option("-d", "--debug", is_flag=True, default=False, envar=f"{{ cookiecutter.project_slug.upper() }}_DEBUG", help="Show debug outputs.")
+@click.pass_context
+def run(ctx, config, debug):
+    f"""
+    {{ cookiecutter.project_slug.title() }} - python cli template
+
+    \b
+    To manage configs, use `{{ cookiecutter.project_slug }} configs`
+    \b
+    Env vars:
+    {{ cookiecutter.project_slug.upper() }}_CONFIG - config name or database id
+    {{ cookiecutter.project_slug.upper() }}_DEBUG  - enable debugging
+    """
+    if debug:
+        console.debug_msg(
+            f"""
+            {{ cookiecutter.project_slug.upper() }}_CONFIG = {config}
+            """
+        )
+    data_dsn = get_dsn(debug, "configs")
+    db = next(database.get_db(debug, data_dsn))
+
+    if isinstance(config, int):
+        _config = configs_crud.get_config(db, config)
+    elif isinstance(config, str):
+        _config = configs_crud.get_config_by_name(db, config)
+    else:
+        _config = None
+
+    ctx.obj = RunCmd(_config, debug, db)
+
+
+### Uncomment to debug context object
+#    if debug:
+#        pprint.pp(ctx.__dict__)
+
+
+run.add_command(configs)
+
+
+if __name__ == "__main__":
+    run(auto_envvar_prefix=f"{{ cookiecutter.project_slug.upper() }}")

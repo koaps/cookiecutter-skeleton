@@ -1,5 +1,5 @@
-from {{ cookiecutter.project_name }} import database, models
-from {{ cookiecutter.project_name }}.configs import console
+from {{ cookiecutter.project_slug }} import database, models
+from {{ cookiecutter.project_slug }}.configs import console
 
 
 def add_config(db, debug, config_data):
