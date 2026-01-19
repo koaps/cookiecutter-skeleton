@@ -21,7 +21,7 @@ venv/deps:
 	test -d venv || $(SYSTEM_PYTHON) -m venv venv
 	. venv/bin/activate
 	$(PYTHON) -m pip install --upgrade pip setuptools
-	$(PYTHON) -m pip install --upgrade poetry
+	$(PYTHON) -m pip install --upgrade poetry flake8
 	touch venv/deps
 
 
@@ -39,8 +39,8 @@ install: venv
 lint:
 	poetry run ruff check --exit-non-zero-on-fix
 	poetry run ruff format --check --diff
-	poetry run flake8 .
-	poetry run mypy .
+	poetry run flake8 src
+	poetry run mypy src
 
 .PHONY: package
 package: venv

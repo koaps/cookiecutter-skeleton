@@ -23,8 +23,8 @@ class RunCmd:
 
 @tui()
 @click.group("run")
-@click.option("-c", "--config", default=None, envar=f"{{ cookiecutter.project_slug.upper() }}_CONFIG", help="Config name or config id.")
-@click.option("-d", "--debug", is_flag=True, default=False, envar=f"{{ cookiecutter.project_slug.upper() }}_DEBUG", help="Show debug outputs.")
+@click.option("-c", "--config", default=None, envvar=f"{{ cookiecutter.project_slug.upper() }}_CONFIG", help="Config name or config id.")
+@click.option("-d", "--debug", is_flag=True, default=False, envvar=f"{{ cookiecutter.project_slug.upper() }}_DEBUG", help="Show debug outputs.")
 @click.pass_context
 def run(ctx, config, debug):
     f"""
