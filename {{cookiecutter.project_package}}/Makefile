@@ -9,7 +9,7 @@ PACKAGE:={{ cookiecutter.project_slug }}
 SYSTEM_PYTHON  = $(or $(shell which python3.13), $(shell which python3))
 PYTHON         = venv/bin/python3
 
-all: venv install test
+all: venv install
 
 .PHONY: all
 
