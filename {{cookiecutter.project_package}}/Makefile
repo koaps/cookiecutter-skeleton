@@ -21,7 +21,7 @@ venv/deps:
 	test -d venv || $(SYSTEM_PYTHON) -m venv venv
 	. venv/bin/activate
 	$(PYTHON) -m pip install --upgrade pip setuptools
-	$(PYTHON) -m pip install --upgrade poetry flake8
+	$(PYTHON) -m pip install --upgrade poetry flake8 mypy ruff
 	touch venv/deps
 
 
