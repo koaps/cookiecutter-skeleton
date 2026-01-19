@@ -4,6 +4,6 @@
   "project_name": "skeleton",
   "project_description": "Skeleton Project",
   "project_package": "python-{{ cookiecutter.project_name.lower() }}",
-  "project_slug": "python_{{ cookiecutter.project_package.replace('-', '_') }}",
+  "project_slug": "{{ cookiecutter.project_package.replace('-', '_') }}",
   "project_version": "0.0.1"
 }

@@ -3,7 +3,7 @@ MAKEFLAGS     = --no-print-directory --no-builtin-rules
 
 # Variables
 USER:=
-PACKAGE:={{ cookiecutter.project_name }}
+PACKAGE:={{ cookiecutter.project_slug }}
 
 # If virtualenv exists, use it. If not, use PATH to find
 SYSTEM_PYTHON  = $(or $(shell which python3.13), $(shell which python3))
