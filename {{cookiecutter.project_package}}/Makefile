@@ -9,7 +9,7 @@ PACKAGE:={{ cookiecutter.project_slug }}
 SYSTEM_PYTHON  = $(or $(shell which python3.13), $(shell which python3))
 PYTHON         = venv/bin/python3
 
-all: venv install
+all: venv install test
 
 .PHONY: all
 
@@ -20,7 +20,7 @@ venv: venv/deps
 venv/deps:
 	test -d venv || $(SYSTEM_PYTHON) -m venv venv
 	. venv/bin/activate
-	$(PYTHON) -m pip install --upgrade pip
+	$(PYTHON) -m pip install --upgrade pip setuptools
 	$(PYTHON) -m pip install --upgrade poetry
 	touch venv/deps
 
