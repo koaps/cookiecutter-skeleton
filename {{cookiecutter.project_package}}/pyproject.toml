@@ -1,15 +1,15 @@
 [build-system]
-requires = ["poetry-core>=2.0"]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 
-[tool.poetry]
-name = {{ cookiecutter.project_slug }}
-description = {{ cookiecutter.project_description }}
+[project]
+name = "{{ cookiecutter.project_slug }}"
+description = "{{ cookiecutter.project_description }}"
 repository = "https://github.com/{{ cookiecutter.project_org }}/{{ cookiecutter.project_name }}"
-version = {{ cookiecutter.project_version }}
+version = "{{ cookiecutter.project_version }}"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
   {name = "{{cookiecutter.author_name}}", email = "{{cookiecutter.author_email}}"}
 ]
@@ -22,21 +22,28 @@ classifiers = [
 packages = [
   { include = "src" }
 ]
+dependencies = [
+    sqlmodel,
+    trogon,
+]
+requires-python = ">=3.13"
 
 
-[tool.poetry.dependencies]
-python = "^3.10"
-sqlmodel
-trogon
+[project.scripts]
+{{ cookiecutter.project_slug.lower() }} = {{ cookiecutter.project_slug.lower() }}.cli:run
 
 
-[tool.poetry.group.dev.dependencies]
-pytest          # testing
-pytest-cov      # coverage
-pytest-randomly # randomness
-ruff            # linting
-ty              # checking types
-ipdb            # debugging
+[tool.poetry]
+requires-poetry = ">=2.0"
+
+
+[tool.poetry.group.test.dependencies]
+pytest = "*"            # testing
+pytest-cov = "*"        # coverage
+pytest-randomly = "*"   # randomness
+ruff = "*"              # linting
+ty ="*"                 # checking types
+ipdb ="*"               # debugging
 
 
 [tool.poetry.group.docs]
@@ -44,15 +51,11 @@ optional = true
 
 
 [tool.poetry.group.docs.dependencies]
-sphinx
-sphinx-autodoc-typehints
-tomli
-myst-parser
-furo
-
-
-[tool.poetry.scripts]
-{{ cookiecutter.project_slug.lower() }} = {{ cookiecutter.project_slug.lower() }}.cli:run
+sphinx = "*"
+sphinx-autodoc-typehints = "*"
+tomli = "*"
+myst-parser = "*"
+furo = "*"
 
 
 [tool.ruff]
