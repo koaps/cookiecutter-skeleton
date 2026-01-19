@@ -2,7 +2,8 @@
   "author_name": "Koaps",
   "author_email": "koaps@local.host",
   "project_name": "skeleton",
-  "project_description": "Skeleton Project",
+  "project_description": "{{ cookiecutter.project_package.title() }} Project",
+  "project_org": "{{ cookiecutter.author_name.lower() }}",
   "project_package": "python-{{ cookiecutter.project_name.lower() }}",
   "project_slug": "{{ cookiecutter.project_package.replace('-', '_') }}",
   "project_version": "0.0.1"

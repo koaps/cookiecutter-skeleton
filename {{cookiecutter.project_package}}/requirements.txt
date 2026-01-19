@@ -1,7 +1,0 @@
-click
-rich
-setuptools
-sqlmodel
-textual
-trogon
-wheel

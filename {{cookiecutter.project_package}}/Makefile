@@ -17,48 +17,42 @@ all: venv install
 
 venv: venv/deps
 
-venv/deps: requirements.txt
+venv/deps:
 	test -d venv || $(SYSTEM_PYTHON) -m venv venv
 	. venv/bin/activate
 	$(PYTHON) -m pip install --upgrade pip
-	$(PYTHON) -m pip install --upgrade pip -r requirements.txt
+	$(PYTHON) -m pip install --upgrade poetry
 	touch venv/deps
 
-venv/test_deps: venv/deps requirements_test.txt
-	test -d venv || $(SYSTEM_PYTHON) -m venv venv
-	. venv/bin/activate
-	$(PYTHON) -m pip install --upgrade pip -r requirements_test.txt
-	touch venv/test_deps
-
-.PHONY: install
 
 ## install
 
 install: venv
-	$(PYTHON) -m pip install --use-pep517 --prefix=venv .
+	$(PYTHON) -m poetry install
 
 .PHONY: install
 
+
 ## Lint, test
 
-test: venv/test_deps
-	$(PYTHON) -m pytest tests
+.PHONY: lint
+lint:
+	poetry run ruff check --exit-non-zero-on-fix
+	poetry run ruff format --check --diff
+	poetry run flake8 .
+	poetry run mypy .
 
-lint: venv/test_deps
-	@( echo Flake8 )
-	$(PYTHON) -m flake8 src || true
-	@( echo;echo PyDocStyle)
-	$(PYTHON) -m pydocstyle src || true
-	@( echo;echo Black )
-	$(PYTHON) -m black --check src tests setup.py
+.PHONY: package
+package: venv
+	poetry run pip check
 
-lintfix: venv/test_deps
-	@( echo;echo Black )
-	$(PYTHON) -m black src tests setup.py
-	@( echo;echo iSort )
-	$(PYTHON) -m isort --atomic src
+.PHONY: unit
+unit:
+	poetry run pytest
 
-.PHONY: test lint lintfix
+.PHONY: test
+test: lint package unit
+
 
 ## Clean
 clean:
