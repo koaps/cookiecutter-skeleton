@@ -23,8 +23,8 @@ packages = [
   { include = "src" }
 ]
 dependencies = [
-    sqlmodel,
-    trogon,
+    "sqlmodel",
+    "trogon",
 ]
 requires-python = ">=3.13"
 
