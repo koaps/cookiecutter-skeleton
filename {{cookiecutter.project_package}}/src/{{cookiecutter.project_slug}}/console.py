@@ -3,6 +3,7 @@ import sys
 
 from rich.console import Console
 
+
 console = Console()
 
 
@@ -36,7 +37,7 @@ def raw_msg(msg):
 
 
 def test_msg(*args):
-    if args.__len__() > 1:
+    if len(args) > 1:
         console.print(f":yellow_circle: [yellow]{args[0]}[/]", end=None)
         console.print(args[1:])
     else:

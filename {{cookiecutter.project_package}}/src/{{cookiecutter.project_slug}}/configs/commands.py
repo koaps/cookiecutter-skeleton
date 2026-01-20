@@ -1,11 +1,11 @@
-f"""{{ cookiecutter.project_slug.title() }} Configs CLI."""
+f"""{{cookiecutter.project_slug.title()}} Configs CLI."""
 
 from dataclasses import dataclass
 import json
 
 import click
 
-from {{ cookiecutter.project_slug }}.configs import console, crud
+from {{cookiecutter.project_slug}}.configs import console, crud
 
 
 @dataclass()

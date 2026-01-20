@@ -1,1 +1,1 @@
-f"""{{ cookiecutter.project_slug.title() }} configs."""
+"""{{cookiecutter.project_slug.title()}} configs."""

@@ -4,18 +4,14 @@ build-backend = "poetry.core.masonry.api"
 
 
 [project]
-name = "{{ cookiecutter.project_slug }}"
-description = "{{ cookiecutter.project_description }}"
-repository = "https://github.com/{{ cookiecutter.project_org }}/{{ cookiecutter.project_name }}"
-version = "{{ cookiecutter.project_version }}"
+name = "{{cookiecutter.project_slug}}"
+description = "{{cookiecutter.project_description}}"
+repository = "https://github.com/{{cookiecutter.project_org}}/{{cookiecutter.project_name}}"
+version = "{{cookiecutter.project_version}}"
 readme = "README.md"
 license = "MIT"
-authors = [
-  {name = "{{cookiecutter.author_name}}", email = "{{cookiecutter.author_email}}"}
-]
-maintainers = [
-  {name = "{{cookiecutter.author_name}}", email = "{{cookiecutter.author_email}}"}
-]
+authors = ["{{cookiecutter.author}} <{{cookiecutter.email}}>"]
+maintainers = ["{{cookiecutter.author}} <{{cookiecutter.email}}>"]
 classifiers = [
     "Private :: Do not Upload",
 ]
@@ -30,7 +26,7 @@ requires-python = ">=3.13,<4.0.0"
 
 
 [project.scripts]
-{{ cookiecutter.project_slug.lower() }} = "{{ cookiecutter.project_slug.lower() }}.cli:run"
+{{cookiecutter.project_slug.lower()}} = "{{cookiecutter.project_slug.lower()}}.cli:run"
 
 
 [tool.poetry]

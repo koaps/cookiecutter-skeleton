@@ -1,6 +1,5 @@
 """
-Entrypoint module, in case you use `python -m {{ cookiecutter.project_slug }}`.
-
+Entrypoint module, in case you use `python -m {{cookiecutter.project_slug}}`.
 
 Why does this file exist, and why __main__? For more info, read:
 
@@ -8,7 +7,8 @@ Why does this file exist, and why __main__? For more info, read:
 - https://docs.python.org/3/using/cmdline.html#cmdoption-m
 """
 
-from {{ cookiecutter.project_slug }} import cli
+from {{cookiecutter.project_slug}} import cli
+
 
 if __name__ == "__main__":
     cli.run()

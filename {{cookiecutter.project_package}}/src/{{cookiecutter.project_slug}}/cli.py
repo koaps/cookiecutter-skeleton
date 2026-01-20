@@ -1,18 +1,16 @@
-f"""{{ cookiecutter.project_slug.title() }} CLI."""
+"{{cookiecutter.project_slug.title()}} CLI."
 
-from trogon import tui
 
 from dataclasses import dataclass
 
 import click
+from trogon import tui
 
-# import pprint
 
-from {{ cookiecutter.project_slug }} import database
-from {{ cookiecutter.project_slug }}.database import get_dsn
-
-from {{ cookiecutter.project_slug }}.configs.commands import configs
-from {{ cookiecutter.project_slug }}.configs import crud as configs_crud
+from {{cookiecutter.project_slug}} import database
+from {{cookiecutter.project_slug}}.configs import crud as configs_crud
+from {{cookiecutter.project_slug}}.configs.commands import configs
+from {{cookiecutter.project_slug}}.database import get_dsn
 
 
 @dataclass()
@@ -21,26 +19,27 @@ class RunCmd:
     debug: bool = False
     db: object = None
 
+
 @tui()
 @click.group("run")
-@click.option("-c", "--config", default=None, envvar=f"{{ cookiecutter.project_slug.upper() }}_CONFIG", help="Config name or config id.")
-@click.option("-d", "--debug", is_flag=True, default=False, envvar=f"{{ cookiecutter.project_slug.upper() }}_DEBUG", help="Show debug outputs.")
+@click.option("-c", "--config", default=None, envvar=f"{{cookiecutter.project_slug.upper()}}_CONFIG", help="Config name or config id.")
+@click.option("-d", "--debug", is_flag=True, default=False, envvar=f"{{cookiecutter.project_slug.upper()}}_DEBUG", help="Show debug outputs.")
 @click.pass_context
 def run(ctx, config, debug):
-    f"""
-    {{ cookiecutter.project_slug.title() }} - python cli template
+    """
+    {{cookiecutter.project_slug.title()}} - python cli template
 
     \b
-    To manage configs, use `{{ cookiecutter.project_slug }} configs`
+    To manage configs, use `{{cookiecutter.project_slug}} configs`
     \b
     Env vars:
-    {{ cookiecutter.project_slug.upper() }}_CONFIG - config name or database id
-    {{ cookiecutter.project_slug.upper() }}_DEBUG  - enable debugging
+    {{cookiecutter.project_slug.upper()}}_CONFIG - config name or database id
+    {{cookiecutter.project_slug.upper()}}_DEBUG  - enable debugging
     """
     if debug:
         console.debug_msg(
             f"""
-            {{ cookiecutter.project_slug.upper() }}_CONFIG = {config}
+            {{cookiecutter.project_slug.upper()}}_CONFIG = {config}
             """
         )
     data_dsn = get_dsn(debug, "configs")
@@ -56,8 +55,9 @@ def run(ctx, config, debug):
     ctx.obj = RunCmd(_config, debug, db)
 
 
-### Uncomment to debug context object
+# Uncomment to debug context object
 #    if debug:
+#        import pprint
 #        pprint.pp(ctx.__dict__)
 
 
@@ -65,4 +65,4 @@ run.add_command(configs)
 
 
 if __name__ == "__main__":
-    run(auto_envvar_prefix=f"{{ cookiecutter.project_slug.upper() }}")
+    run(auto_envvar_prefix="{{cookiecutter.project_slug.upper()}}")

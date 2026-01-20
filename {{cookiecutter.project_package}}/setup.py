@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 """The setup script."""
 
 # Third party modules

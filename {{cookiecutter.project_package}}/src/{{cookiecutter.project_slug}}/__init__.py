@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
+"""Top-level package for {{cookiecutter.project_name.title()}}."""
 
-f"""Top-level package for {{ cookiecutter.project_name.title() }}."""
-
-__author__ = f"""{{ cookiecutter.author_name }}"""
-__email__ = f'{{ cookiecutter.author_email }}'
+__author__ = "{{cookiecutter.author}} <{{cookiecutter.email}}>"
