@@ -1,4 +1,4 @@
-"{{cookiecutter.project_slug.title()}} CLI."
+"""{{cookiecutter.project_slug.title()}} CLI."""
 
 
 from dataclasses import dataclass
