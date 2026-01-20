@@ -1,4 +1,5 @@
 import os
+import pathlib
 
 import sqlalchemy.orm as sa_orm
 
@@ -53,7 +54,6 @@ def commit(db):
     except Exception as exc:
         db.rollback()
         console.warn_msg(f"rolled back - db exception: {exc}")
-    return
 
 
 def create_db(debug, dsn):
@@ -76,7 +76,6 @@ def delete_record(
     except Exception as exc:
         db.rollback()
         console.warn_msg(f"rolled back - db exception: {exc}")
-    return
 
 
 def get_db(debug, dsn):
@@ -93,7 +92,7 @@ def get_dsn(debug, db_name):
     db_dir = f"{os.getcwd()}/db"
     database = f"{db_dir}/{db_name}.db"
     dsn = f"sqlite:///{database}"
-    if not os.path.exists(database):
+    if not pathlib.Path(database).exists():
         create_db(debug, dsn)
     return dsn
 

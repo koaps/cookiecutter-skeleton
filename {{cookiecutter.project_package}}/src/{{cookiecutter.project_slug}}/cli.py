@@ -1,11 +1,9 @@
 """{{cookiecutter.project_slug.title()}} CLI."""
 
-
 from dataclasses import dataclass
 
 import click
 from trogon import tui
-
 
 from {{cookiecutter.project_slug}} import database
 from {{cookiecutter.project_slug}}.configs import crud as configs_crud
@@ -22,8 +20,21 @@ class RunCmd:
 
 @tui()
 @click.group("run")
-@click.option("-c", "--config", default=None, envvar=f"{{cookiecutter.project_slug.upper()}}_CONFIG", help="Config name or config id.")
-@click.option("-d", "--debug", is_flag=True, default=False, envvar=f"{{cookiecutter.project_slug.upper()}}_DEBUG", help="Show debug outputs.")
+@click.option(
+        "-c",
+        "--config",
+        default=None,
+        envvar="{{cookiecutter.project_slug.upper()}}_CONFIG",
+        help="Config name or config id.",
+)
+@click.option(
+        "-d",
+        "--debug",
+        is_flag=True,
+        default=False,
+        envvar="{{cookiecutter.project_slug.upper()}}_DEBUG",
+        help="Show debug outputs.",
+)
 @click.pass_context
 def run(ctx, config, debug):
     """

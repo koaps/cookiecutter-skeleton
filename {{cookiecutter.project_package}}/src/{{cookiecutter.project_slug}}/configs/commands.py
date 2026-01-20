@@ -1,9 +1,8 @@
-f"""{{cookiecutter.project_slug.title()}} Configs CLI."""
-
-from dataclasses import dataclass
-import json
+"""{{cookiecutter.project_slug.title()}} Configs CLI."""
 
 import click
+import json
+from dataclasses import dataclass
 
 from {{cookiecutter.project_slug}}.configs import console, crud
 
@@ -22,7 +21,6 @@ def configs(ctx):
     """
     db = ctx.obj.db
     debug = ctx.obj.debug
-    pass
 
 
 @configs.command("add")
@@ -50,7 +48,6 @@ def configs(ctx):
 @click.pass_obj
 def add_config(ctx_obj, file, name, value):
     """Add an config to the database."""
-
     db = ctx_obj.db
     debug = ctx_obj.debug
 
@@ -86,7 +83,6 @@ def add_config(ctx_obj, file, name, value):
 @click.pass_obj
 def list_configs(ctx_obj, minimal, name):
     """List configs in database."""
-
     db = ctx_obj.db
     debug = ctx_obj.debug
 
@@ -136,7 +132,6 @@ def list_configs(ctx_obj, minimal, name):
 @click.pass_obj
 def update_config(ctx_obj, file, config_id, config_name, config_value):
     """Update an config in the database."""
-
     if not config_id:
         console.exit_msg("Need to provide a config id to update")
 
@@ -186,7 +181,6 @@ def update_config(ctx_obj, file, config_id, config_name, config_value):
 @click.pass_obj
 def delete_config(ctx_obj, config_id, config_name):
     """Delete an config from the database."""
-
     if not config_id and not config_name:
         console.exit_msg("Need to provide either an config id or a name for matching")
 

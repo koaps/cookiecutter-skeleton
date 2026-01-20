@@ -8,7 +8,6 @@ def add_config(db, debug, config_data):
         value=config_data["value"],
     )
     database.add_record(db, db_config, debug)
-    return
 
 
 def get_config(db, config_id: int):
@@ -41,7 +40,6 @@ def update_config(db, debug, config_id, config_data):
         database.update_record(db, config, debug)
     else:
         console.exit_msg("Config not found")
-    return
 
 
 def delete_config(db, debug, config_id):
@@ -52,4 +50,3 @@ def delete_config(db, debug, config_id):
         database.delete_record(db, config, debug)
     else:
         console.exit_msg("Config not found")
-    return

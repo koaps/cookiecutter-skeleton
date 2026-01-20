@@ -1,11 +1,10 @@
 """Tests for {{cookiecutter.project_name.title()}} CLI."""
 
-import pytest
 import re
 
+from click.testing import CliRunner
 from {{cookiecutter.project_name}}.cli import run
 
-from click.testing import CliRunner
 
 runner = CliRunner()
 

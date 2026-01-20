@@ -1,7 +1,5 @@
 from rich import box
 from rich.console import Console
-from rich.columns import Columns
-from rich.panel import Panel
 from rich.table import Table
 
 from {{cookiecutter.project_slug}}.console import *
