@@ -1,8 +1,9 @@
 """{{cookiecutter.project_slug.title()}} Configs CLI."""
 
-import click
 import json
 from dataclasses import dataclass
+
+import click
 
 from {{cookiecutter.project_slug}}.configs import console, crud
 
