@@ -1,5 +1,5 @@
 [run]
-source = bonks
+source = src
 branch = True
 
 [report]
