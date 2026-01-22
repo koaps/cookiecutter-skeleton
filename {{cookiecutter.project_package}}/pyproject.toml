@@ -24,7 +24,6 @@ packages = [
 ]
 dependencies = [
     "sqlmodel",
-    "trogon",
 ]
 requires-python = ">=3.13,<4.0.0"
 

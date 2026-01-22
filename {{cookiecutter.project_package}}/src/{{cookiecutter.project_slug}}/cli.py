@@ -4,7 +4,6 @@
 from dataclasses import dataclass
 
 import click
-from trogon import tui
 
 from {{cookiecutter.project_slug}} import console, database
 from {{cookiecutter.project_slug}}.configs import crud as configs_crud
@@ -20,7 +19,6 @@ class RunCmd:
     db: object = None
 
 
-@tui()
 @click.group("run")
 @click.option(
         "-c",
