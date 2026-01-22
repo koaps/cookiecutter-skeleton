@@ -9,6 +9,5 @@ Why does this file exist, and why __main__? For more info, read:
 
 from {{cookiecutter.project_slug}} import cli
 
-
 if __name__ == "__main__":
     cli.run()
