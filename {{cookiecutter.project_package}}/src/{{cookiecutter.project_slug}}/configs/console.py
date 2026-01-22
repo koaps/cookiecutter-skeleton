@@ -1,14 +1,13 @@
 from rich import box
 from rich.console import Console
 from rich.table import Table
-
 from {{cookiecutter.project_slug}}.console import *
-
 
 console = Console()
 
 
 def display_configs(configs):
+    """Console display configs"""
     table = Table(title="[bold italic]Configs[/]")
     table.add_column("ID", style="bold", width=12, justify="center")
     table.add_column("Name", justify="center")
@@ -28,6 +27,7 @@ def display_configs(configs):
 
 
 def display_configs_minimal(configs):
+    """Console display configs minimal"""
     table = Table(title="[bold italic]Configs :speak_no_evil:[/]", box=box.SIMPLE)
     table.add_column("ID", style="bold", width=12, justify="center")
     table.add_column("Name")

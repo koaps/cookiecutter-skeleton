@@ -3,13 +3,12 @@ from dataclasses import dataclass
 from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, SQLModel
 
-
 metadata = SQLModel.metadata
 
 
 @dataclass
 class Config(SQLModel, table=True):
-    """Config class."""
+    """Config model class."""
 
     __table_args__ = (UniqueConstraint("name"),)
     id: int | None = Field(default=None, primary_key=True)
