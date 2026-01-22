@@ -4,7 +4,6 @@ import json
 from dataclasses import dataclass
 
 import click
-
 from {{cookiecutter.project_slug}}.configs import console, crud
 
 
@@ -48,7 +47,7 @@ def configs(ctx):
 )
 @click.pass_obj
 def add_config(ctx_obj, file, name, value):
-    """Add an config to the database."""
+    """Add a configuration to the database."""
     db = ctx_obj.db
     debug = ctx_obj.debug
 
@@ -77,13 +76,13 @@ def add_config(ctx_obj, file, name, value):
 @click.option(
     "-n",
     "--name",
-    help="Search for matching config names.",
+    help="Search for matching configuration names.",
     default=None,
     type=str,
 )
 @click.pass_obj
 def list_configs(ctx_obj, minimal, name):
-    """List configs in database."""
+    """List configurations in the database."""
     db = ctx_obj.db
     debug = ctx_obj.debug
 
@@ -112,35 +111,35 @@ def list_configs(ctx_obj, minimal, name):
 @click.option(
     "-i",
     "--config-id",
-    help="Update the matching config id",
+    help="Update the matching configuration id",
     required=True,
     type=str,
 )
 @click.option(
     "-n",
     "--config-name",
-    help="Update the matching config name",
+    help="Update the matching configuration name",
     default=None,
     type=str,
 )
 @click.option(
     "-v",
     "--config-value",
-    help="Update the matching config name's value",
+    help="Update the matching configuration name's value",
     default=None,
     type=str,
 )
 @click.pass_obj
 def update_config(ctx_obj, file, config_id, config_name, config_value):
-    """Update an config in the database."""
+    """Update a configuration in the database."""
     if not config_id:
-        console.exit_msg("Need to provide a config id to update")
+        console.exit_msg("Need to provide an id to update")
 
     db = ctx_obj.db
     debug = ctx_obj.debug
 
     if not (config_name or file):
-        console.exit_msg("A Name/Value pair or File must be provided")
+        console.exit_msg("A name/value pair or file must be provided")
 
     if file:
         config_data = json.load(file)
@@ -168,22 +167,22 @@ def update_config(ctx_obj, file, config_id, config_name, config_value):
 @click.option(
     "-i",
     "--config-id",
-    help="Delete the matching config id",
+    help="Delete the matching configuration id",
     default=None,
     type=str,
 )
 @click.option(
     "-n",
     "--config-name",
-    help="Delete the matching config name",
+    help="Delete the matching configuration name",
     default=None,
     type=str,
 )
 @click.pass_obj
 def delete_config(ctx_obj, config_id, config_name):
-    """Delete an config from the database."""
+    """Delete a configuration from the database."""
     if not config_id and not config_name:
-        console.exit_msg("Need to provide either an config id or a name for matching")
+        console.exit_msg("Need to provide either an id or a name for matching")
 
     db = ctx_obj.db
     debug = ctx_obj.debug

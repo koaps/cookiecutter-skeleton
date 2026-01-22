@@ -4,7 +4,6 @@ from dataclasses import dataclass
 
 import click
 from trogon import tui
-
 from {{cookiecutter.project_slug}} import database
 from {{cookiecutter.project_slug}}.configs import crud as configs_crud
 from {{cookiecutter.project_slug}}.configs.commands import configs
@@ -38,7 +37,7 @@ class RunCmd:
 @click.pass_context
 def run(ctx, config, debug):
     """
-    {{cookiecutter.project_slug.title()}} - python cli template
+    {{cookiecutter.project_slug.title()}} - python cli template.
 
     \b
     To manage configs, use `{{cookiecutter.project_slug}} configs`

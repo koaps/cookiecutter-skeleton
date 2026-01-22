@@ -9,14 +9,14 @@ runner = CliRunner()
 
 
 def test_usage():
-    """Test usage"""
+    """Test usage."""
     result = runner.invoke(run, [])
     assert result.exit_code == 0
     assert re.match(r"Usage:.*", result.output)
 
 
 def test_create():
-    """Test create without db file set"""
+    """Test create without db file set."""
     result = runner.invoke(
         run,
         [
@@ -29,6 +29,6 @@ def test_create():
 
 
 def test_file_not_found():
-    """Test file not found"""
+    """Test file not found."""
     result = runner.invoke(run, ["missing.json"])
     assert result.exit_code == 2

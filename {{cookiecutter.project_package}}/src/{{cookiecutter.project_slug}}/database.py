@@ -11,7 +11,7 @@ def add_record(
     record,
     debug: bool=False,
 ):
-    """Database add record"""
+    """Database add record."""
     if debug:
         console.debug_msg(f"add_record: {record}")
 
@@ -27,7 +27,7 @@ def add_record(
 
 
 def build_engine(dsn, **kwargs):
-    """Database build engine"""
+    """Database build engine."""
     engine = create_engine(
         dsn,
         connect_args={"check_same_thread": False},
@@ -37,7 +37,7 @@ def build_engine(dsn, **kwargs):
 
 
 def build_session(engine):
-    """Database build session"""
+    """Database build session."""
     Session = sa_orm.sessionmaker(
         bind=engine,
         autocommit=False,
@@ -48,7 +48,7 @@ def build_session(engine):
 
 
 def commit(db):
-    """Database commit"""
+    """Database commit."""
     try:
         db.commit()
         console.ok_msg("record deleted")
@@ -58,7 +58,7 @@ def commit(db):
 
 
 def create_db(debug, dsn):
-    """Database create"""
+    """Database create."""
     db = next(get_db(debug, dsn))
     SQLModel.metadata.create_all(bind=db.bind)
 
@@ -68,7 +68,7 @@ def delete_record(
     record,
     debug: bool=False,
 ):
-    """Database delete record"""
+    """Database delete record."""
     if debug:
         console.debug_msg(f"delete_record: {record}")
 
@@ -82,7 +82,7 @@ def delete_record(
 
 
 def get_db(debug, dsn):
-    """Database get session"""
+    """Database get session."""
     engine = build_engine(dsn, echo=debug, future=True)
     session = build_session(engine)
     db = session()
@@ -93,7 +93,7 @@ def get_db(debug, dsn):
 
 
 def get_dsn(debug, db_name):
-    """Database get DSN"""
+    """Database get DSN."""
     db_dir = f"{Path.cwd()}/db"
     database = f"{db_dir}/{db_name}.db"
     dsn = f"sqlite:///{database}"
@@ -107,7 +107,7 @@ def update_record(
     record,
     debug: bool=False,
 ):
-    """Database update record"""
+    """Database update record."""
     if debug:
         console.debug_msg(f"update_record: {record}")
 

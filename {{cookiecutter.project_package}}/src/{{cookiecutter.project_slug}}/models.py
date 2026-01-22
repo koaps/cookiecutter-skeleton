@@ -8,7 +8,7 @@ metadata = SQLModel.metadata
 
 @dataclass
 class Config(SQLModel, table=True):
-    """Config model class."""
+    """Configuration model class."""
 
     __table_args__ = (UniqueConstraint("name"),)
     id: int | None = Field(default=None, primary_key=True)
