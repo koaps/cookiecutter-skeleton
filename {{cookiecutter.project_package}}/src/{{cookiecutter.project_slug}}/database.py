@@ -96,7 +96,7 @@ def get_dsn(debug, db_name):
     db_dir = f"{Path.cwd()}/db"
     database = f"{db_dir}/{db_name}.db"
     dsn = f"sqlite:///{database}"
-    if not pathlib.Path(database).exists():
+    if not Path(database).exists():
         create_db(debug, dsn)
     return dsn
 
