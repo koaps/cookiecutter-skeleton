@@ -238,4 +238,5 @@ mark-parentheses = false
 
 
 [tool.ruff.lint.isort]
-lines-after-imports = 2
+lines-after-imports = 1
+no-sections = true
