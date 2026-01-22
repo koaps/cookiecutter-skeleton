@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import click
 from trogon import tui
-from {{cookiecutter.project_slug}} import database
+from {{cookiecutter.project_slug}} import console, database
 from {{cookiecutter.project_slug}}.configs import crud as configs_crud
 from {{cookiecutter.project_slug}}.configs.commands import configs
 from {{cookiecutter.project_slug}}.database import get_dsn
@@ -12,6 +12,7 @@ from {{cookiecutter.project_slug}}.database import get_dsn
 
 @dataclass()
 class RunCmd:
+    """Click RunCmd class."""
     config: object = None
     debug: bool = False
     db: object = None
@@ -36,7 +37,7 @@ class RunCmd:
 )
 @click.pass_context
 def run(ctx, config, debug):
-    """
+    r"""
     {{cookiecutter.project_slug.title()}} - python cli template.
 
     \b
@@ -56,13 +57,13 @@ def run(ctx, config, debug):
     db = next(database.get_db(debug, data_dsn))
 
     if isinstance(config, int):
-        _config = configs_crud.get_config(db, config)
+        config_ = configs_crud.get_config(db, config)
     elif isinstance(config, str):
-        _config = configs_crud.get_config_by_name(db, config)
+        config_ = configs_crud.get_config_by_name(db, config)
     else:
-        _config = None
+        config_ = None
 
-    ctx.obj = RunCmd(_config, debug, db)
+    ctx.obj = RunCmd(config_, debug, db)
 
 
 # Uncomment to debug context object

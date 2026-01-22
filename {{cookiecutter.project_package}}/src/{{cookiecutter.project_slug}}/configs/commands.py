@@ -9,6 +9,7 @@ from {{cookiecutter.project_slug}}.configs import console, crud
 
 @dataclass()
 class ConfigCmd:
+    """Click ConfigCmd class."""
     db: object = None
     debug: bool = False
 
@@ -16,11 +17,8 @@ class ConfigCmd:
 @click.group("configs")
 @click.pass_context
 def configs(ctx):
-    """
-    Config commands.
-    """
-    db = ctx.obj.db
-    debug = ctx.obj.debug
+    """Config commands."""
+    pass
 
 
 @configs.command("add")
@@ -54,10 +52,7 @@ def add_config(ctx_obj, file, name, value):
     if not (name or file):
         console.exit_msg("A Name/Value pair or File must be provided")
 
-    if file:
-        config_data = json.load(file)
-    else:
-        config_data = {"name": name, "value": value}
+    config_data = json.load(file) if file else {"name": name, "value": value}
 
     if debug:
         console.console.print_json(data={"config_data": config_data})
@@ -84,12 +79,8 @@ def add_config(ctx_obj, file, name, value):
 def list_configs(ctx_obj, minimal, name):
     """List configurations in the database."""
     db = ctx_obj.db
-    debug = ctx_obj.debug
 
-    if name:
-        configs = crud.get_configs_by_match(db, name)
-    else:
-        configs = crud.get_configs(db)
+    configs = crud.get_configs_by_match(db, name) if name else crud.get_configs(db)
 
     if name and not configs:
         console.exit_msg("no matching name found")
@@ -152,9 +143,8 @@ def update_config(ctx_obj, file, config_id, config_name, config_value):
     else:
         config = crud.get_config(db, config_id)
 
-    if config:
-        if not config_value and config.value:
-            config_data["value"] = config.value
+    if config and (not config_value and config.value):
+        config_data["value"] = config.value
 
     if debug:
         console.debug_msg(config_id)

@@ -1,4 +1,4 @@
-import pathlib
+from pathlib import Path
 
 import sqlalchemy.orm as sa_orm
 from sqlalchemy.exc import IntegrityError
@@ -9,7 +9,7 @@ from {{cookiecutter.project_slug}} import console
 def add_record(
     db,
     record,
-    debug: bool=False,
+    debug,
 ):
     """Database add record."""
     if debug:
@@ -28,23 +28,21 @@ def add_record(
 
 def build_engine(dsn, **kwargs):
     """Database build engine."""
-    engine = create_engine(
+    return create_engine(
         dsn,
         connect_args={"check_same_thread": False},
         **kwargs,
     )
-    return engine
 
 
 def build_session(engine):
     """Database build session."""
-    Session = sa_orm.sessionmaker(
+    return sa_orm.sessionmaker(
         bind=engine,
         autocommit=False,
         autoflush=False,
         expire_on_commit=False,
     )
-    return Session
 
 
 def commit(db):
@@ -66,7 +64,7 @@ def create_db(debug, dsn):
 def delete_record(
     db,
     record,
-    debug: bool=False,
+    debug,
 ):
     """Database delete record."""
     if debug:
@@ -105,7 +103,7 @@ def get_dsn(debug, db_name):
 def update_record(
     db,
     record,
-    debug: bool=False,
+    debug,
 ):
     """Database update record."""
     if debug:
