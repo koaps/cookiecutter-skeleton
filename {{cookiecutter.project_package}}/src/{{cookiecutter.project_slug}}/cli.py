@@ -1,14 +1,16 @@
 """{{cookiecutter.project_slug.title()}} CLI."""
 
 
-import click
 from dataclasses import dataclass
+
+import click
+from trogon import tui
+
 from {{cookiecutter.project_slug}} import console, database
 from {{cookiecutter.project_slug}}.configs import crud as configs_crud
 from {{cookiecutter.project_slug}}.configs.commands import configs
 from {{cookiecutter.project_slug}}.database import get_dsn
 
-from trogon import tui
 
 @dataclass()
 class RunCmd:

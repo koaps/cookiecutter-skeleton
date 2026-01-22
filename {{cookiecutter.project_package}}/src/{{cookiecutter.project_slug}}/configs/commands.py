@@ -4,6 +4,7 @@ import json
 from dataclasses import dataclass
 
 import click
+
 from {{cookiecutter.project_slug}}.configs import console, crud
 
 
@@ -18,7 +19,6 @@ class ConfigCmd:
 @click.pass_context
 def configs(ctx):
     """Config commands."""
-    pass
 
 
 @configs.command("add")

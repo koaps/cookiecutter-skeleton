@@ -5,6 +5,7 @@ import re
 from click.testing import CliRunner
 from {{cookiecutter.project_name}}.cli import run
 
+
 runner = CliRunner()
 
 

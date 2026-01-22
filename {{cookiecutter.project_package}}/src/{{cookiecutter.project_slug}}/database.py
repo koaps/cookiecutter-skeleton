@@ -3,6 +3,7 @@ from pathlib import Path
 import sqlalchemy.orm as sa_orm
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import SQLModel, create_engine
+
 from {{cookiecutter.project_slug}} import console
 
 

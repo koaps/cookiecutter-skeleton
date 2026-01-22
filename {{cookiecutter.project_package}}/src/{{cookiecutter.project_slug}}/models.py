@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, SQLModel
 
+
 metadata = SQLModel.metadata
 
 
